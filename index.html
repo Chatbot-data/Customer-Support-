@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Support FAQ Bot</title>
+<meta name="description" content="A RAG-based chatbot that answers customer questions using real support conversations.">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="assets/styles.css" rel="stylesheet">
+</head>
+<body class="bg-mist text-ink font-sans antialiased">
+<header class="max-w-5xl mx-auto px-6 pt-8 flex items-center justify-between text-sm">
+  <span class="font-medium">Mahanandi Reddy (Venkatesh Akurathi)</span>
+  <a href="https://github.com/YOUR-USERNAME/customer-support-faq-bot" class="font-medium underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal">View on GitHub</a>
+</header>
+
+<main class="max-w-5xl mx-auto px-6 py-14">
+  <h1 class="text-5xl sm:text-7xl font-black tracking-tight leading-[1.02] max-w-3xl">Customer Support FAQ Bot</h1>
+  <p class="mt-6 text-xl max-w-2xl leading-relaxed">A RAG-based chatbot that answers customer questions using real support conversations, and hands over to a human when it can’t find a good match.</p>
+  <p class="mt-4 inline-block rounded-full bg-sun px-4 py-1 text-sm font-bold">Status: Planned</p>
+
+  <section class="mt-14 grid md:grid-cols-3 rounded-2xl overflow-hidden border-2 border-ink" aria-label="Example of how the bot answers">
+    <div class="p-6 bg-white">
+      <h2 class="font-bold">Customer asks</h2>
+      <p class="mt-3 bg-mist rounded-xl rounded-tl-none p-3">My order hasn’t arrived and the tracking hasn’t moved in 4 days. What can I do?</p>
+    </div>
+    <div class="p-6 bg-ink text-white md:border-x-2 border-ink">
+      <h2 class="font-bold">Bot retrieves</h2>
+      <ul class="mt-3 space-y-3 text-sm">
+        <li class="rounded-lg bg-white/10 p-3">Past ticket: “Tracking stuck, no delivery update…”</li>
+        <li class="rounded-lg bg-white/10 p-3">Past ticket: “Package delayed, asked to DM order number…”</li>
+      </ul>
+      <p class="mt-3 text-xs text-white/70">Closest matches from the vector store</p>
+    </div>
+    <div class="p-6 bg-white">
+      <h2 class="font-bold">Bot replies</h2>
+      <p class="mt-3 bg-teal text-white rounded-xl rounded-tr-none p-3">Sorry about the delay. Please send us your order number by direct message and we’ll check the carrier status.</p>
+      <p class="mt-3 text-sm">No strong match? It escalates to a human agent instead of guessing.</p>
+    </div>
+  </section>
+
+  <section class="mt-20 grid md:grid-cols-[1fr_2fr] gap-10">
+    <h2 class="text-3xl font-black">Overview</h2>
+    <p class="text-lg leading-relaxed">Built on the Kaggle “Customer Support on Twitter” dataset, which holds real public support conversations between customers and companies including Apple, Amazon, Uber, Delta and Spotify. For a new question, the bot finds the most relevant past question-and-answer pairs and grounds its response in them.</p>
+  </section>
+
+  <section class="mt-16 grid md:grid-cols-[1fr_2fr] gap-10">
+    <h2 class="text-3xl font-black">How it works</h2>
+    <ol class="space-y-3 text-lg">
+      <li>1. Clean the tweets and pair each customer question with the company’s reply.</li>
+      <li>2. Embed the pairs and store them in ChromaDB.</li>
+      <li>3. For a new question, retrieve the closest pairs.</li>
+      <li>4. If the best match is weak, escalate to a human. Otherwise the LLM answers using only the retrieved pairs.</li>
+    </ol>
+  </section>
+
+  <section class="mt-16 grid md:grid-cols-[1fr_2fr] gap-10">
+    <h2 class="text-3xl font-black">Project details</h2>
+    <dl class="divide-y divide-ink/20 border-y border-ink/20">
+      <div class="py-4 grid sm:grid-cols-[10rem_1fr]"><dt class="font-bold">Data source</dt><dd>Kaggle: Customer Support on Twitter (real company support tweets)</dd></div>
+      <div class="py-4 grid sm:grid-cols-[10rem_1fr]"><dt class="font-bold">Language</dt><dd>Python</dd></div>
+      <div class="py-4 grid sm:grid-cols-[10rem_1fr]"><dt class="font-bold">Tech stack</dt><dd>ChromaDB (vector store), Streamlit (chat UI), Claude / OpenAI API</dd></div>
+      <div class="py-4 grid sm:grid-cols-[10rem_1fr]"><dt class="font-bold">Status</dt><dd>Planned</dd></div>
+    </dl>
+  </section>
+
+  <section class="mt-16 grid md:grid-cols-[1fr_2fr] gap-10">
+    <h2 class="text-3xl font-black">Skills demonstrated</h2>
+    <ul class="grid sm:grid-cols-2 gap-4">
+      <li class="rounded-xl bg-white border-2 border-ink p-4">Data cleaning and preprocessing with pandas</li>
+      <li class="rounded-xl bg-white border-2 border-ink p-4">Retrieval-augmented generation (RAG) pipeline design</li>
+      <li class="rounded-xl bg-white border-2 border-ink p-4">Vector embeddings and similarity search</li>
+      <li class="rounded-xl bg-white border-2 border-ink p-4">Prompt engineering for grounded, low-hallucination responses</li>
+    </ul>
+  </section>
+</main>
+<footer class="max-w-5xl mx-auto px-6 pb-10 text-sm">MSc Computer Science / Data Science, University of Hertfordshire</footer>
+</body>
+</html>
